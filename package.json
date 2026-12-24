@@ -1,5 +1,5 @@
 {
-  "name": "react-slots",
+  "name": "@karant/react-slots",
   "version": "1.0.0",
   "description": "Context-based React slots for sharing content across a component tree",
   "types": "./dist/index.d.ts",
