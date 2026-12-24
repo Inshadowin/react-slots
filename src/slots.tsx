@@ -1,35 +1,39 @@
 import React from 'react';
 
-type EntryType<T = React.ReactNode> = { id: string; node: T };
-type ValuesType = EntryType<React.ReactNode>[];
-type RegisterType = (node: React.ReactNode) => () => void;
+type EntryType<T = React.ReactNode> = { id: string; entry: T };
+type ValuesType<T = React.ReactNode> = EntryType<T>[];
+type RegisterType<T = React.ReactNode> = (entry: T) => () => void;
 
 type SlotContextProviderProps = { children: React.ReactNode };
 
-const defaultRegister: RegisterType = () => () => void 0;
-
-export const createSlotContext = (name: string) => {
-  const valuesContext = React.createContext<ValuesType>([]);
-  const registerContext = React.createContext<RegisterType>(defaultRegister);
+export const createSlotContext = <T = React.ReactNode,>(name: string) => {
+  const valuesContext = React.createContext<ValuesType<T>>([]);
+  const defaultRegister: RegisterType<T> = () => () => void 0;
+  const registerContext = React.createContext<RegisterType<T>>(defaultRegister);
 
   const useSlots = () => {
-    const valuesMap = React.useContext(valuesContext);
-    if (!valuesMap.length) return null;
+    const values = React.useContext(valuesContext);
+    return values;
+  };
+
+  const Outlet: React.FC = () => {
+    const values = useSlots();
+    if (!values.length) return null;
 
     return (
       <>
-        {valuesMap.map(({ id, node }) => (
-          <React.Fragment key={id}>{node}</React.Fragment>
+        {values.map(({ id, entry }) => (
+          <React.Fragment key={id}>{entry as React.ReactNode}</React.Fragment>
         ))}
       </>
     );
   };
 
   const Provider: React.FC<SlotContextProviderProps> = ({ children }) => {
-    const [valuesMap, setValuesMap] = React.useState<ValuesType>([]);
-    const register = React.useCallback((node: React.ReactNode) => {
+    const [valuesMap, setValuesMap] = React.useState<ValuesType<T>>([]);
+    const register = React.useCallback((entry: T) => {
       const uuid = crypto.randomUUID();
-      setValuesMap(old => [...old, { id: uuid, node }]);
+      setValuesMap(old => [...old, { id: uuid, entry }]);
 
       return () => {
         setValuesMap(old => old.filter(entry => entry.id !== uuid));
@@ -48,7 +52,7 @@ export const createSlotContext = (name: string) => {
   const displayName = `${name}SlotProvider`;
   Provider.displayName = displayName;
 
-  const Portal: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const Portal: React.FC<{ children: T }> = ({ children }) => {
     const register = React.useContext(registerContext);
 
     React.useEffect(() => {
@@ -74,5 +78,5 @@ export const createSlotContext = (name: string) => {
     return WrappedComponent;
   };
 
-  return { Portal, withSlotContext, useSlots };
+  return { Portal, Outlet, withSlotContext, useSlots };
 };

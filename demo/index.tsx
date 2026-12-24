@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { createSlotContext } from '../src';
 
-const { Portal, useSlots, withSlotContext } = createSlotContext('Demo');
-
-const SlotOutlet = () => <div className="outlet">{useSlots()}</div>;
+const { Portal, Outlet, withSlotContext } =
+  createSlotContext<ReactElement>('Demo');
 
 const ChildComponent = () => {
   return (
@@ -27,14 +26,14 @@ const DemoPage = () => {
       <p>
         The content registered below is rendered in the blue slot outlet above.
       </p>
-      <SlotOutlet />
+      <Outlet />
 
       <section className="body-content">
         <p>This is the component that registers the content:</p>
         <Portal>
           <div className="slot-content">
             <strong>Registered header content</strong>
-            <span>Rendered by useSlots()</span>
+            <span>Rendered by Outlet</span>
           </div>
         </Portal>
 
