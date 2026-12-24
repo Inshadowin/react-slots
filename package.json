@@ -1,0 +1,66 @@
+{
+  "name": "react-slots",
+  "version": "1.0.0",
+  "description": "Context-based React slots for sharing content across a component tree",
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "source": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "demo",
+    "public",
+    "index.ts",
+    "webpack.config.js",
+    "tsconfig.json",
+    "tsconfig.demo.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "webpack serve --mode development --open --hot",
+    "build:demo": "webpack --mode production"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Inshadowin/react-slots.git"
+  },
+  "author": "Antony Karachansky",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Inshadowin/react-slots/issues"
+  },
+  "homepage": "https://github.com/Inshadowin/react-slots#readme",
+  "keywords": [
+    "react",
+    "slots",
+    "context",
+    "components"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "arrowParens": "avoid"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.5.4",
+    "webpack": "^5.74.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0"
+  }
+}

@@ -1,0 +1,8 @@
+/node_modules
+/dist
+/coverage
+/public/bundle.js
+/public/bundle.js.LICENSE.txt
+/build
+.DS_Store
+npm-debug.log*
