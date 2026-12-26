@@ -21,9 +21,12 @@ type Notice = { message: string };
 const { Portal, useSlots, withSlotContext } = createSlotContext<Notice>('Page');
 
 function NoticeList() {
+  const slots = useSlots();
+  if (slots === null) return null;
+
   return (
     <ul>
-      {useSlots().map(({ id, entry }) => (
+      {slots.map(({ id, entry }) => (
         <li key={id}>{entry.message}</li>
       ))}
     </ul>
@@ -51,9 +54,18 @@ export default withSlotContext(Page);
   registered content. Use it only when the values are valid React children;
   otherwise render the typed values returned by `useSlots()` yourself.
 - `useSlots()`: returns an array of `{ id, entry }` entries for registered
-  content. The array is empty when no content is registered. Use this hook when
-  you need to render or otherwise process the entries yourself.
+  content, or `null` when rendered outside its provider. An empty array means
+  the component is in the provider but no content is registered. Use this hook
+  when you need to render or otherwise process the entries yourself.
 - `withSlotContext(Component)`: wraps a component with the context provider.
+- `valuesContext`: the React context containing the current `{ id, entry }`
+  entries. It defaults to `null` outside the provider and is provided with an
+  array inside it.
+- `registerContext`: the React context containing the registration function.
+  The function accepts an entry and returns a cleanup function that unregisters
+  it. It is provided by `Provider`; outside a provider, its default function is
+  a no-op. These contexts are available for lower-level integrations; prefer
+  `useSlots()` and `Portal` for typical usage.
 
 ## Installation
 

@@ -1,6 +1,6 @@
 {
   "name": "react-slots-context",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Context-based React slots for sharing content across a component tree",
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",

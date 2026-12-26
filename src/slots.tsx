@@ -7,7 +7,7 @@ type RegisterType<T = React.ReactNode> = (entry: T) => () => void;
 type SlotContextProviderProps = { children: React.ReactNode };
 
 export const createSlotContext = <T = React.ReactNode,>(name: string) => {
-  const valuesContext = React.createContext<ValuesType<T>>([]);
+  const valuesContext = React.createContext<ValuesType<T> | null>(null);
   const defaultRegister: RegisterType<T> = () => () => void 0;
   const registerContext = React.createContext<RegisterType<T>>(defaultRegister);
 
@@ -18,7 +18,7 @@ export const createSlotContext = <T = React.ReactNode,>(name: string) => {
 
   const Outlet: React.FC = () => {
     const values = useSlots();
-    if (!values.length) return null;
+    if (!values?.length) return null;
 
     return (
       <>
@@ -78,5 +78,13 @@ export const createSlotContext = <T = React.ReactNode,>(name: string) => {
     return WrappedComponent;
   };
 
-  return { Portal, Outlet, withSlotContext, useSlots };
+  return {
+    Portal,
+    Outlet,
+    withSlotContext,
+    useSlots,
+
+    valuesContext,
+    registerContext,
+  };
 };
